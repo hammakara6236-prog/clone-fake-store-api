@@ -18,7 +18,7 @@ router.post(
       return res.status(401).json({ status: 'error', message: 'username or password is incorrect' });
     }
     const token = jwt.sign(
-      { sub: user.id, user: user.username },
+      { sub: user.id, user: user.username, role: user.role },
       process.env.JWT_SECRET || 'change_this_secret',
       { expiresIn: '1d' }
     );

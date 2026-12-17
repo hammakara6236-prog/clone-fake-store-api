@@ -19,6 +19,7 @@ const userSchema = new mongoose.Schema(
       geolocation: { lat: String, long: String },
     },
     phone: String,
+    role: { type: String, enum: ['user', 'admin'], default: 'user' },
   },
   {
     toJSON: {

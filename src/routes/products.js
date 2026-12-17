@@ -115,7 +115,7 @@ router.patch(
         .status(400)
         .json({ status: 'error', message: 'status must be "active" or "inactive"' });
     }
-    const product = await Product.findOneAndUpdate({ id }, { status }, { new: true });
+    const product = await Product.findOneAndUpdate({ id }, { status }, { returnDocument: 'after' });
     if (!product) return notFound(res, 'Product');
     res.json(product);
   })

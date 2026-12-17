@@ -7,6 +7,7 @@ import Product from '../models/Product.js';
 import Cart from '../models/Cart.js';
 import User from '../models/User.js';
 import { setCounter } from '../models/Counter.js';
+import { upsertAdmin } from './admin.js';
 
 const BASE = 'https://fakestoreapi.com';
 
@@ -49,6 +50,8 @@ async function run() {
   await setCounter('products', maxId(products));
   await setCounter('carts', maxId(carts));
   await setCounter('users', maxId(users));
+
+  await upsertAdmin();
 
   console.log(`Seeded ${products.length} products, ${carts.length} carts, ${users.length} users`);
   await mongoose.disconnect();
